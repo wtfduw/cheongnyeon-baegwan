@@ -365,9 +365,20 @@ document.querySelectorAll('.rv').forEach(el => revObs.observe(el));
 <script>
 /* 카카오톡 버튼: 페이지를 떠나므로 신고가 접수된 뒤 이동한다.
    단 0.8초 안에 응답이 없으면 그냥 이동시킨다 — 구글 문제로 상담을 놓치지 않도록. */
+/* 네이버 광고 전환 추적 (2026-11-24, 공통키 s_340123227631). 보고서 짝: 상담 신청 접수 = lead · 전화 버튼 = custom001 · 카톡 버튼 = custom002 */
+function naConv(type) {
+  try {
+    if (window.wcs) {
+      if (!window.wcs_add) window.wcs_add = {};
+      window.wcs_add['wa'] = 's_340123227631';
+      wcs.trans({ type: type });
+    }
+  } catch (e) {}
+}
 function ctaKakao(loc, url) {
   var moved = false;
   var go = function () { if (!moved) { moved = true; window.location = url; } };
+  naConv('custom002');   /* 네이버 광고 전환: 카톡 */
   if (typeof gtag !== 'function') { go(); return false; }
   gtag('event', 'cta_click', { cta_type: 'kakao', cta_location: loc });
   gtag('event', 'conversion', {
@@ -378,6 +389,7 @@ function ctaKakao(loc, url) {
   return false;
 }
 function trackCTA(type, loc) {
+  if (type === 'call') naConv('custom001');   /* 네이버 광고 전환: 전화 */
   if (typeof gtag === 'function') {
     gtag('event', 'cta_click', { cta_type: type, cta_location: loc });
     gtag('event', 'conversion', { 'send_to': 'AW-18380945599/pRvsCJ7m5d8cEL_x27xE' });   /* 구글 광고 전환 */
@@ -391,6 +403,18 @@ function trackCTA(type, loc) {
 if(!wcs_add) var wcs_add = {};
 wcs_add["wa"] = "1ae20f9ea7a3ce0";
 if(window.wcs) {
+wcs_do();
+}
+</script>
+
+<!-- 네이버 광고 전환 추적 공통 스크립트 (2026-11-24, 설치 안내 메일 원문 그대로) -->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"> </script>
+<script type="text/javascript">
+if (!wcs_add) var wcs_add={};
+wcs_add["wa"] = "s_340123227631";
+if (!_nasa) var _nasa={};
+if(window.wcs){
+wcs.inflow();
 wcs_do();
 }
 </script>
