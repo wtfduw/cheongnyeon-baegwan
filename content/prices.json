@@ -9,12 +9,12 @@
     "basin_min": 230000
   },
   "sink": {
-    "simple_min": 70000,
+    "simple_min": 50000,
     "shaft_min": 150000,
     "spring_min": 400000
   },
   "drain": {
-    "simple_min": 70000,
+    "simple_min": 50000,
     "shaft_min": 150000,
     "spring_min": 500000
   },
@@ -23,10 +23,10 @@
     "spring_min": 400000
   },
   "faucet": {
-    "basin_min": 100000,
+    "basin_min": 120000,
     "basin_max": 150000,
-    "shower_min": 100000,
-    "shower_max": 200000,
+    "shower_min": 120000,
+    "shower_max": 300000,
     "combo": 480000,
     "home_from": 120000
   },
@@ -36,7 +36,7 @@
     "hard_min": 300000,
     "hard_max": 500000,
     "repair_min": 100000,
-    "repair_max": 300000,
+    "repair_max": 600000,
     "partial_min": 200000,
     "partial_max": 500000,
     "open_min": 300000,
