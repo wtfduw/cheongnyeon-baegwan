@@ -48,9 +48,7 @@
       {
         "file": "/photos/drain-sangmu-05.webp",
         "caption": "내시경을 넣어 보니 기름때가 배관 안쪽을 감싸고 있었습니다.",
-        "tag": "",
-        "width": 554,
-        "height": 1200
+        "tag": ""
       },
       {
         "file": "/photos/drain-sangmu-03.webp",
@@ -68,7 +66,7 @@
         "tag": "작업 후"
       }
     ],
-    "blog": ""
+    "blog": "https://blog.naver.com/tturobro/224363058471"
   },
   {
     "date": "2026-07-30",
