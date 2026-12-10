@@ -172,6 +172,10 @@
     </nav>
     <div class="pg-hero-body">
       <h1>하수구가 역류하시나요?<br><em>급하다고 아무나</em> 부르지 마세요</h1>
+      <div class="pg-hero-cta">
+        <a href="tel:{{site.phone}}" class="pg-hero-call" onclick="trackCTA('call','pghero')"><svg class="ic"><use href="#i-phone"/></svg> 바로 전화</a>
+        <span class="pg-hero-price">단순 막힘 <em>{{p.drain.simple_min:man}}만원부터</em></span>
+      </div>
       <p class="pg-hero-sub">
 {{s.drain.intro}}
       </p>
