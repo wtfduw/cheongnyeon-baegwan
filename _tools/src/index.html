@@ -955,6 +955,7 @@ function cfCheck(d) {
         if (r === true) {
           /* 구글 광고 전환 '상담 신청 폼 제출' — 접수가 확인된 때만 한 번 보낸다 (2026-11-11) */
           try { gtag('event', 'conversion', { 'send_to': 'AW-18380945599/TibTCKq05K0dEL_x27xE' }); } catch (e) {}
+          try { gtag('event', 'generate_lead', { form_name: 'consult' }); } catch (e) {}   /* GA4: 상담 신청 접수 */
           naConv('lead');   /* 네이버 광고 전환: 상담 신청 접수 */
           document.getElementById('apply-done-phone').textContent = d.phone.trim();
           document.getElementById('apply-fields').hidden = true;
@@ -988,6 +989,7 @@ function ctaKakao(loc, url) {
   var go = function () { if (!moved) { moved = true; window.location = url; } };
   naConv('custom002');   /* 네이버 광고 전환: 카톡 */
   if (typeof gtag !== 'function') { go(); return false; }
+  setTimeout(go, 800);   /* event_timeout 은 구글 파일이 막히면 같이 안 돌아서 따로 둔다 */
   gtag('event', 'cta_click', { cta_type: 'kakao', cta_location: loc });
   gtag('event', 'conversion', {
     'send_to': 'AW-18380945599/IXbWCKDGzYAdEL_x27xE',   /* 카카오 전용 라벨 — 2026-09-22 전화와 분리 */

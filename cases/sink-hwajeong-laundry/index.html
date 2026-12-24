@@ -376,6 +376,7 @@ function ctaKakao(loc, url) {
   var go = function () { if (!moved) { moved = true; window.location = url; } };
   naConv('custom002');   /* 네이버 광고 전환: 카톡 */
   if (typeof gtag !== 'function') { go(); return false; }
+  setTimeout(go, 800);   /* event_timeout 은 구글 파일이 막히면 같이 안 돌아서 따로 둔다 */
   gtag('event', 'cta_click', { cta_type: 'kakao', cta_location: loc });
   gtag('event', 'conversion', {
     'send_to': 'AW-18380945599/IXbWCKDGzYAdEL_x27xE',   /* 카카오 전용 라벨 — 2026-09-22 전화와 분리 */
