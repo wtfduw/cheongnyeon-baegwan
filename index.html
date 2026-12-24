@@ -62,6 +62,8 @@
 .af-done-ic{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--yel);color:var(--n900);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .af-done-t{font-family:'SUITE Variable',sans-serif;font-size:24px;font-weight:800;color:var(--t1);margin-bottom:6px}
 .af-done p{color:var(--t2)}
+.af-sms{margin-top:12px;font-size:14px;color:var(--t2);text-align:center;line-height:1.7}
+.af-done .af-btn{margin-top:18px}
 @media(max-width:640px){.apply-form{padding:20px 16px}.af-grid{grid-template-columns:1fr}.apply-sub{font-size:15px}}
 </style>
 <script type="application/ld+json">
@@ -466,11 +468,16 @@
         </div>
         <p class="af-msg" id="apply-msg" role="status" aria-live="polite"></p>
         <button type="submit" class="btn-call af-btn" id="apply-btn">상담 신청하기</button>
+        <p class="af-sms" data-sms hidden>누르시면 적으신 내용이 담긴 <span class="nb">문자 앱이 열립니다.</span> <span class="nb">그대로 보내시면 됩니다.</span></p>
       </div>
       <div class="af-done" id="apply-done" hidden>
         <div class="af-done-ic">✓</div>
         <p class="af-done-t">접수되었습니다</p>
         <p>확인하는 대로 <span class="nb"><b id="apply-done-phone"></b>(으)로</span> 전화드릴게요.<br>급하시면 <span class="nb">010-6872-8284로</span> 바로 전화 주세요.</p>
+        <div data-sms hidden>
+          <a class="btn-call af-btn" id="apply-sms" href="#">문자 앱 다시 열기</a>
+          <p class="af-sms">문자를 아직 안 보내셨으면 눌러 주세요.</p>
+        </div>
       </div>
     </form>
     <noscript><p class="apply-sub" style="margin-top:16px"><span class="sent">이 칸은 자바스크립트가 켜져 있어야 보낼 수 있습니다.</span> <span class="sent">전화나 카카오톡으로 연락 주세요.</span></p></noscript>
@@ -979,6 +986,18 @@ function cfCheck(d) {
     });
   }
 
+  /* 휴대폰: 신청을 누르면 적은 내용이 담긴 문자 앱도 연다. 컴퓨터는 문자 앱이 없어 지금처럼 접수만 한다 (2026-12-24) */
+  var PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (PHONE) Array.prototype.forEach.call(form.querySelectorAll('[data-sms]'), function (x) { x.hidden = false; });
+  function smsLink(d) {
+    var lines = ['[청년배관 상담 신청]', '연락처: ' + d.phone.trim()];
+    if (d.name.trim()) lines.push('성함: ' + d.name.trim());
+    if (d.area.trim()) lines.push('지역: ' + d.area.trim());
+    if (d.service) lines.push('서비스: ' + d.service);
+    if (d.symptom.trim()) lines.push('증상: ' + d.symptom.trim());
+    return 'sms:' + '010-6872-8284'.replace(/\D/g, '') + (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(lines.join('\n'));
+  }
+
   form.addEventListener('input', function (e) {
     var box = e.target.closest('[data-f]');
     if (box) box.classList.remove('af-bad');
@@ -1005,8 +1024,9 @@ function cfCheck(d) {
       phone: d.phone, name: d.name, area: d.area, service: d.service, symptom: d.symptom,
       consent: 'yes', website: d.website, page: location.pathname, id: sendId, t: String(Date.now() - shownAt)
     });
-    fetch(CONSULT_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body })
+    fetch(CONSULT_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body, keepalive: true })
       .then(function () { return checkReceived(sendId); }, function () { return 'net'; })
+      .then(function (r) { return PHONE && r === false ? checkReceived(sendId) : r; })   /* 문자 앱에 가 있는 동안 확인이 끊겼으면 한 번 더 */
       .then(function (r) {
         if (r === true) {
           /* 구글 광고 전환 '상담 신청 폼 제출' — 접수가 확인된 때만 한 번 보낸다 (2026-11-11) */
@@ -1022,6 +1042,7 @@ function cfCheck(d) {
         else say('보냈지만 접수 확인을 받지 못했습니다. 다시 눌러도 한 번만 접수됩니다.' + CALL, true);
       })
       .then(function () { busy = false; btn.disabled = false; btn.textContent = '상담 신청하기'; });
+    if (PHONE) location.href = document.getElementById('apply-sms').href = smsLink(d);   /* 접수를 보내기 시작한 다음 문자 앱을 연다 */
   });
 })();
 </script>
